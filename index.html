@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Coding Plan vs Pay-As-You-Go API Cost Calculator</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="calc-shell" data-ai-cost-calculator>
+    <header class="calc-header">
+      <div>
+        <h1>AI Coding Cost Calculator</h1>
+        <p class="calc-subtitle">Compare flat-rate AI coding subscriptions against metered pay-as-you-go API billing, break-even pace, and unused monthly quota.</p>
+      </div>
+      <span class="calc-badge">MIT · 0 Dependencies</span>
+    </header>
+
+    <div class="tools-grid">
+      <section class="tools-card" aria-label="Usage inputs">
+        <h2>Your usage estimate</h2>
+        <p class="tools-card-note">Adjust the sliders to match a typical week. Calculations run locally in your browser.</p>
+
+        <div class="tool-field">
+          <label for="calc-hours">Coding hours per week: <strong id="calc-hours-val">12</strong> hrs</label>
+          <input type="range" id="calc-hours" min="2" max="45" step="1" value="12" />
+        </div>
+
+        <div class="tool-field">
+          <label for="calc-prompts">Prompts / agent turns per hour: <strong id="calc-prompts-val">18</strong></label>
+          <input type="range" id="calc-prompts" min="5" max="60" step="1" value="18" />
+        </div>
+
+        <div class="tool-field">
+          <label for="calc-context">Average context size per turn</label>
+          <select id="calc-context">
+            <option value="light">Light edits (~8k input / 1.2k output tokens)</option>
+            <option value="medium" selected>Repo context (~25k input / 2.2k output tokens)</option>
+            <option value="heavy">Agentic multi-file (~60k input / 4k output tokens)</option>
+          </select>
+        </div>
+
+        <div class="tool-field">
+          <label for="calc-model">API model tier (pay-as-you-go baseline)</label>
+          <select id="calc-model">
+            <option value="sonnet" selected>Claude Sonnet 4.6 ($3 / $15 per 1M tokens)</option>
+            <option value="opus">Claude Opus 4.6 ($5 / $25 per 1M tokens)</option>
+            <option value="gpt5">GPT-5 / Codex ($2 / $12 per 1M tokens)</option>
+            <option value="gemini">Gemini 2.5 Pro ($1.25 / $10 per 1M tokens)</option>
+          </select>
+        </div>
+
+        <div class="tool-field">
+          <label for="calc-plan">Flat-rate plan comparison</label>
+          <select id="calc-plan">
+            <option value="claude-pro" selected>Claude Pro — $20 / month</option>
+            <option value="claude-max">Claude Max — $100 / month</option>
+            <option value="chatgpt-plus">ChatGPT Plus — $20 / month</option>
+            <option value="cursor-pro">Cursor Pro — $20 / month</option>
+            <option value="google-ai-pro">Google AI Pro — $20 / month</option>
+          </select>
+        </div>
+
+        <div class="tool-actions">
+          <button type="button" class="tool-btn tool-btn-primary" id="calc-copy-link">Copy share link</button>
+          <button type="button" class="tool-btn" id="calc-reset">Reset defaults</button>
+          <span class="tool-status" id="calc-status" aria-live="polite"></span>
+        </div>
+      </section>
+
+      <section class="tools-results" aria-label="Monthly comparison output">
+        <div class="tools-summary-sheet">
+          <div class="tools-summary-kicker">Estimated monthly comparison</div>
+          <div class="tools-stats-grid">
+            <div class="tool-stat">
+              <span class="stat-k">Pay-as-you-go API</span>
+              <span class="stat-v" id="res-api-cost">$0</span>
+            </div>
+            <div class="tool-stat">
+              <span class="stat-k" id="res-plan-label">Flat-rate plan</span>
+              <span class="stat-v" id="res-plan-cost">$20</span>
+            </div>
+            <div class="tool-stat">
+              <span class="stat-k">Est. monthly savings</span>
+              <span class="stat-v stat-accent" id="res-savings">$0</span>
+            </div>
+            <div class="tool-stat">
+              <span class="stat-k">Break-even pace</span>
+              <span class="stat-v" id="res-breakeven">0 hrs/wk</span>
+            </div>
+          </div>
+          <p class="tools-verdict" id="res-verdict"></p>
+          <div class="tools-quota-bar">
+            <div class="tools-quota-labels">
+              <span>Estimated subscription quota used</span>
+              <strong id="res-quota-pct">0%</strong>
+            </div>
+            <div class="tools-meter">
+              <div class="tools-meter-fill" id="res-quota-fill" style="width:0%;"></div>
+            </div>
+            <p class="tools-quota-note" id="res-quota-note"></p>
+          </div>
+        </div>
+
+        <div class="tools-card">
+          <p class="tools-disclaimer">API rates reflect illustrative list pricing assuming ~70% prompt-cached input reads on repeated turns. Real bills vary with caching, tool loops, and retries.</p>
+          <p class="tools-footer-link">Hosted version + 6-Hour Sprint Planner: <a href="https://onenightchallenge.net/tools/">OneNightChallenge.net/tools/</a></p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="calculator.js"></script>
+</body>
+</html>

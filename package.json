@@ -1,0 +1,10 @@
+{
+  "name": "ai-coding-cost-calculator",
+  "version": "1.0.0",
+  "description": "Standalone zero-dependency HTML/JS widget comparing flat-rate AI coding subscriptions against pay-as-you-go API billing.",
+  "license": "MIT",
+  "scripts": {
+    "check": "node --check calculator.js",
+    "test": "node --test tests/calculator.test.js"
+  }
+}
